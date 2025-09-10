@@ -1,0 +1,137 @@
+
+// Online IDE - Code Editor, Compiler, Interpreter
+import java.util.Arrays;
+
+public class Main
+{
+    public static void main(String[] args) {
+        System.out.println("Welcome to Online IDE!! Happy Coding :)");
+        //Sort obj = new BubbleSort();
+        //InsertionSort obj2 = new InsertionSort();
+        //SelectionSort obj3 = new SelectionSort();
+        MergeSort obj3 = new MergeSort();
+        int[] numbers = {1, 84, 52, 376, 310, 411, 270, 222, 850, 1000, 20, 25, 2870, 425};
+        obj3.sort(numbers);
+    }
+    
+}
+
+
+class BubbleSort {
+    
+    public void sort(int[] numbers){
+        for(int i = 0; i < numbers.length-1; i++){
+            for(int j = 0; j < numbers.length -i -1; j++){
+                if(numbers[j] > numbers[j+1]){
+                    swap(j, j+1, numbers);
+                }
+            }
+        }
+        System.out.println(Arrays.toString(numbers));
+    }
+    
+    public void swap(int i, int j, int[] numbers){
+        int temp = numbers[i];
+        numbers[i] = numbers[j];
+        numbers[j] = temp;
+    }
+}
+
+class InsertionSort {
+    
+    public void sort(int[] numbers) {
+        for(int i = 1; i < numbers.length; i++){
+            for(int j = i; j > 0; j--){
+                if(numbers[j] < numbers[j-1]){
+                    swap(j, j-1, numbers);
+                }
+            }
+        }
+        System.out.println(Arrays.toString(numbers));
+    }
+    
+    public void swap(int i, int j, int[] numbers){
+        int temp = numbers[i];
+        numbers[i] = numbers[j];
+        numbers[j] = temp;
+    }
+}
+
+
+class SelectionSort {
+    
+    public void sort(int[] numbers) {
+        for(int i = 0; i < numbers.length-1; i++) {
+            int minIndex = i;
+            for(int j = i+1; j < numbers.length; j++) {
+                if(numbers[minIndex] > numbers[j]) {
+                    minIndex = j;
+                }
+            }
+            Util.swap(i, minIndex, numbers);
+        }
+        System.out.println(Arrays.toString(numbers));
+    }
+}
+
+
+class MergeSort {
+    
+    public void sort(int[] numbers) {
+        if(numbers.length < 2){
+            System.out.println(Arrays.toString(numbers));    
+        }
+        else{
+            mergeSort(0, numbers.length-1, numbers);
+            System.out.println(Arrays.toString(numbers));  
+        }
+    }
+    
+    public void mergeSort(int i, int j, int[] numbers) {
+        if(i < j){
+            int mid = i + (j - i) / 2;
+            mergeSort(i, mid, numbers);
+            mergeSort(mid+1, j, numbers);
+            merge(i, j, mid, numbers);
+        }
+    }
+    
+    public void merge(int i, int j, int mid, int[] numbers) {
+        
+        int[] leftArray = Arrays.copyOfRange(numbers, i, mid + 1);  // inclusive
+        int[] rightArray = Arrays.copyOfRange(numbers, mid + 1, j + 1);
+        
+        int leftIndex = 0;
+        int rightIndex = 0;
+        int globalLeft = i;
+
+        // Merge logic
+        while (leftIndex < leftArray.length && rightIndex < rightArray.length) {
+            if (leftArray[leftIndex] <= rightArray[rightIndex]) {
+                numbers[globalLeft++] = leftArray[leftIndex++];
+            } else {
+                numbers[globalLeft++] = rightArray[rightIndex++];
+            }
+        }
+
+        // Copy remaining elements
+        while (leftIndex < leftArray.length) {
+            numbers[globalLeft++] = leftArray[leftIndex++];
+        }
+
+        while (rightIndex < rightArray.length) {
+            numbers[globalLeft++] = rightArray[rightIndex++];
+        }
+        
+    }
+}
+
+
+
+class Util {
+     public static void swap(int i, int j, int[] numbers){
+        int temp = numbers[i];
+        numbers[i] = numbers[j];
+        numbers[j] = temp;
+    }
+}
