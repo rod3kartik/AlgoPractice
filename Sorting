@@ -9,7 +9,8 @@ public class Main
         //Sort obj = new BubbleSort();
         //InsertionSort obj2 = new InsertionSort();
         //SelectionSort obj3 = new SelectionSort();
-        MergeSort obj3 = new MergeSort();
+        //MergeSort obj3 = new MergeSort();
+        QuickSort obj3 = new QuickSort();
         int[] numbers = {1, 84, 52, 376, 310, 411, 270, 222, 850, 1000, 20, 25, 2870, 425};
         obj3.sort(numbers);
     }
@@ -71,6 +72,50 @@ class SelectionSort {
             Util.swap(i, minIndex, numbers);
         }
         System.out.println(Arrays.toString(numbers));
+    }
+}
+
+
+class QuickSort {
+    
+    public void sort(int[] numbers) {
+        
+        quickSort(0, numbers.length -1, numbers);
+        System.out.println(Arrays.toString(numbers));
+    }
+    
+    public void quickSort(int i, int j, int[] numbers){
+        
+        if(i < j){
+            int pivot = partition(i, j, numbers);
+            quickSort(i, pivot-1, numbers);
+            quickSort(pivot+1, j, numbers);
+        }
+    }
+    
+    public int partition(int i, int j, int[] numbers){
+    
+        int pivot = i + (j-i)/2;
+        int pivotElement = numbers[pivot];
+        int lastIndex = j;
+        Util.swap(pivot, j, numbers);
+        
+        while(i < j){
+            if(numbers[i] > pivotElement && numbers[j] < pivotElement){
+                Util.swap(i,j,numbers);
+                i++;
+                j--;
+            }
+            else if(numbers[i] <= pivotElement){
+                i++;
+            }
+            
+            else if(numbers[j] >= pivotElement){
+                j--;
+            }
+        }
+        Util.swap(lastIndex, i, numbers);
+        return i;
     }
 }
 
